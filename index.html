@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#101114" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Codes" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Codes</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Codes</h1>
+        <p id="statusText">Local encrypted authenticator</p>
+      </div>
+      <button id="lockBtn" class="icon-btn hidden" aria-label="Lock vault">Lock</button>
+    </header>
+
+    <section id="setupView" class="panel hidden">
+      <h2>Create your vault</h2>
+      <p>Your authentication secrets are encrypted on this device. Your password cannot be recovered.</p>
+      <form id="setupForm" class="stack">
+        <label>Vault password<input id="setupPassword" type="password" minlength="8" autocomplete="new-password" required /></label>
+        <label>Confirm password<input id="setupConfirm" type="password" minlength="8" autocomplete="new-password" required /></label>
+        <button class="primary" type="submit">Create vault</button>
+      </form>
+    </section>
+
+    <section id="unlockView" class="panel hidden">
+      <h2>Unlock</h2>
+      <form id="unlockForm" class="stack">
+        <label>Vault password<input id="unlockPassword" type="password" autocomplete="current-password" required autofocus /></label>
+        <button class="primary" type="submit">Unlock</button>
+      </form>
+      <button id="importLockedBtn" class="text-btn">Import encrypted backup</button>
+    </section>
+
+    <section id="vaultView" class="hidden">
+      <div id="emptyState" class="panel empty hidden">
+        <h2>No codes yet</h2>
+        <p>Add a setup key or paste an <code>otpauth://</code> link.</p>
+      </div>
+      <div id="codeList" class="code-list"></div>
+      <button id="addBtn" class="fab" aria-label="Add authentication code">+</button>
+    </section>
+  </main>
+
+  <dialog id="addDialog">
+    <form id="addForm" method="dialog" class="dialog-card stack">
+      <div class="dialog-head"><h2>Add code</h2><button type="button" data-close class="icon-btn">Close</button></div>
+      <label>App or service<input id="entryIssuer" placeholder="Example: Google" /></label>
+      <label>Account<input id="entryAccount" placeholder="name@example.com" /></label>
+      <label>Setup key or otpauth link<textarea id="entrySecret" rows="4" required placeholder="JBSWY3DPEHPK3PXP or otpauth://totp/..."></textarea></label>
+      <div class="row">
+        <label>Digits<select id="entryDigits"><option value="6">6</option><option value="8">8</option></select></label>
+        <label>Period<select id="entryPeriod"><option value="30">30 sec</option><option value="60">60 sec</option></select></label>
+        <label>Algorithm<select id="entryAlgorithm"><option>SHA1</option><option>SHA256</option><option>SHA512</option></select></label>
+      </div>
+      <p id="addError" class="error" aria-live="polite"></p>
+      <button class="primary" value="default">Save</button>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <div class="dialog-card stack">
+      <div class="dialog-head"><h2>Vault</h2><button type="button" data-close class="icon-btn">Close</button></div>
+      <button id="exportBtn">Export encrypted backup</button>
+      <button id="importBtn">Import encrypted backup</button>
+      <button id="installBtn" class="hidden">Install app</button>
+      <label>Auto-lock<select id="autoLockSelect"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></label>
+      <button id="eraseBtn" class="danger">Erase vault from this device</button>
+    </div>
+  </dialog>
+
+  <input id="fileInput" type="file" accept="application/json,.json" hidden />
+  <button id="settingsBtn" class="settings-btn hidden" aria-label="Vault settings">•••</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
